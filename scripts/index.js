@@ -1,4 +1,9 @@
-//Datos iniciales
+import {
+  enableValidation,
+  resetValidation,
+  validationConfig,
+} from "./validate.js";
+
 const initialCards = [
   {
     name: "Valle de Yosemite",
@@ -26,39 +31,31 @@ const initialCards = [
   },
 ];
 
-//Elementos del DOM
-// Perfil
 const editButton = document.querySelector(".profile__edit-button");
 const addButton = document.querySelector(".profile__add-button");
 const profileTitle = document.querySelector(".profile__title");
 const profileDescription = document.querySelector(".profile__description");
 
-// Popups
 const editPopup = document.querySelector("#edit-popup");
 const newCardPopup = document.querySelector("#new-card-popup");
 const imagePopup = document.querySelector("#image-popup");
 
-// Formulario de perfil
 const editProfileForm = document.querySelector("#edit-profile-form");
 const nameInput = document.querySelector(".popup__input_type_name");
 const jobInput = document.querySelector(".popup__input_type_description");
 
-// Formulario de nueva tarjeta
 const newCardForm = document.querySelector("#new-card-form");
 const cardNameInput = document.querySelector(".popup__input_type_card-name");
 const cardLinkInput = document.querySelector(".popup__input_type_url");
 
-// Popup de imagen
 const popupImage = imagePopup.querySelector(".popup__image");
 const popupCaption = imagePopup.querySelector(".popup__caption");
 
-// Tarjetas
 const cardsList = document.querySelector(".cards__list");
 const cardTemplate = document
   .querySelector("#card-template")
   .content.querySelector(".card");
 
-//Funciones reutilizables de popups
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
 }
@@ -67,7 +64,21 @@ function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
 }
 
-//Perfil
+function handleEscClose(evt) {
+  if (evt.key === "Escape") {
+    const openedPopup = document.querySelector(".popup_is-opened");
+    if (openedPopup) {
+      closeModal(openedPopup);
+    }
+  }
+}
+
+function handleOverlayClose(evt) {
+  if (evt.target === evt.currentTarget) {
+    closeModal(evt.currentTarget);
+  }
+}
+
 function fillProfileForm() {
   nameInput.value = profileTitle.textContent;
   jobInput.value = profileDescription.textContent;
@@ -75,6 +86,7 @@ function fillProfileForm() {
 
 function handleOpenEditModal() {
   fillProfileForm();
+  resetValidation(editProfileForm, validationConfig);
   openModal(editPopup);
 }
 
@@ -85,7 +97,6 @@ function handleProfileFormSubmit(evt) {
   closeModal(editPopup);
 }
 
-//Tarjetas
 function handleLikeButton(evt) {
   evt.target.classList.toggle("card__like-button_is-active");
 }
@@ -126,27 +137,38 @@ function renderCard(name, link, container) {
   container.prepend(getCardElement({ name, link }));
 }
 
+function handleOpenNewCardModal() {
+  newCardForm.reset();
+  resetValidation(newCardForm, validationConfig);
+  openModal(newCardPopup);
+}
+
 function handleCardFormSubmit(evt) {
   evt.preventDefault();
   renderCard(cardNameInput.value, cardLinkInput.value, cardsList);
-  newCardForm.reset();
   closeModal(newCardPopup);
 }
 
-//Render inicial
 initialCards.forEach((card) => {
   renderCard(card.name, card.link, cardsList);
 });
 
 // ===== Eventos =====
 editButton.addEventListener("click", handleOpenEditModal);
-addButton.addEventListener("click", () => openModal(newCardPopup));
+addButton.addEventListener("click", handleOpenNewCardModal);
 
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 newCardForm.addEventListener("submit", handleCardFormSubmit);
 
-// Un solo bloque para los botones de cierre de TODOS los popups
 document.querySelectorAll(".popup__close").forEach((button) => {
   const popup = button.closest(".popup");
   button.addEventListener("click", () => closeModal(popup));
 });
+
+document.querySelectorAll(".popup").forEach((popup) => {
+  popup.addEventListener("mousedown", handleOverlayClose);
+});
+
+document.addEventListener("keydown", handleEscClose);
+
+enableValidation(validationConfig);
