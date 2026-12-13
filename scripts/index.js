@@ -1,5 +1,5 @@
 import {
-  enableValidation,
+  setEventListeners,
   resetValidation,
   validationConfig,
 } from "./validate.js";
@@ -153,7 +153,6 @@ initialCards.forEach((card) => {
   renderCard(card.name, card.link, cardsList);
 });
 
-// ===== Eventos =====
 editButton.addEventListener("click", handleOpenEditModal);
 addButton.addEventListener("click", handleOpenNewCardModal);
 
@@ -171,4 +170,5 @@ document.querySelectorAll(".popup").forEach((popup) => {
 
 document.addEventListener("keydown", handleEscClose);
 
-enableValidation(validationConfig);
+setEventListeners(editProfileForm, validationConfig);
+setEventListeners(newCardForm, validationConfig);

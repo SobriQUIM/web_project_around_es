@@ -1,7 +1,4 @@
 .popup {
-  font-family: "Inter", Arial, sans-serif;
-  position: fixed;
-  inset: 0;
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -67,6 +64,11 @@
   opacity: 0.6;
 }
 
+.popup__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .popup__title {
   margin-bottom: 54px;
   font-size: 24px;
@@ -128,13 +130,23 @@
   background-color: #000;
   color: #fff;
   font-size: 18px;
+  transition: background-color 0.2s ease;
+}
+
+.popup__button:hover:not(:disabled) {
+  background-color: #545454;
+}
+
+.popup__button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
 }
 
 .popup__button_disabled {
   border: 1px solid rgba(0, 0, 0, 0.2);
   background-color: transparent;
   color: rgba(0, 0, 0, 0.2);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .popup__image {

@@ -1,5 +1,4 @@
 export const validationConfig = {
-  formSelector: ".popup__form",
   inputSelector: ".popup__input",
   submitButtonSelector: ".popup__button",
   inactiveButtonClass: "popup__button_disabled",
@@ -48,7 +47,7 @@ function toggleButtonState(inputList, buttonElement, config) {
   }
 }
 
-function setEventListeners(formElement, config) {
+export function setEventListeners(formElement, config) {
   const inputList = Array.from(
     formElement.querySelectorAll(config.inputSelector),
   );
@@ -62,11 +61,6 @@ function setEventListeners(formElement, config) {
       toggleButtonState(inputList, buttonElement, config);
     });
   });
-}
-
-export function enableValidation(config) {
-  const formList = Array.from(document.querySelectorAll(config.formSelector));
-  formList.forEach((formElement) => setEventListeners(formElement, config));
 }
 
 export function resetValidation(formElement, config) {
